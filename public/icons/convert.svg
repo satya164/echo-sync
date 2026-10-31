@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <defs>
+    <linearGradient id="green" gradientUnits="userSpaceOnUse" x1="0" y1="1" x2="0" y2="15">
+      <stop stop-color="#b4ec84" />
+      <stop offset=".5" stop-color="#4fb424" />
+      <stop offset="1" stop-color="#2a7a0f" />
+    </linearGradient>
+    <g id="arrows">
+      <path d="M2.9 7.6A5.1 5.1 0 0 1 10.2 3.4" />
+      <path d="M13.1 8.4A5.1 5.1 0 0 1 5.8 12.6" />
+    </g>
+    <g id="heads">
+      <path d="M11.4 1 13.9 5.5 8.8 6.2Z" />
+      <path d="M4.6 15 2.1 10.5 7.2 9.8Z" />
+    </g>
+  </defs>
+  <!-- Scaled slightly so the arrowheads stay inside the shared 14px box. -->
+  <g transform="translate(.64 .64) scale(.92)">
+  <use href="#arrows" fill="none" stroke="#215c0b" stroke-width="4" />
+  <use href="#heads" fill="#215c0b" stroke="#215c0b" stroke-width="1.4" stroke-linejoin="round" />
+  <use href="#arrows" fill="none" stroke="url(#green)" stroke-width="2.5" />
+  <use href="#heads" fill="url(#green)" />
+  <g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".7" stroke-linecap="round">
+    <path d="M3.6 6.6A4.6 4.6 0 0 1 8.6 3.3" />
+    <path d="M12.4 9.4A4.6 4.6 0 0 1 9.6 11.9" />
+  </g>
+  </g>
+</svg>

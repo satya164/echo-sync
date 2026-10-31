@@ -1,0 +1,779 @@
+:root {
+  font-family:
+    "Lucida Grande",
+    "Lucida Sans Unicode",
+    -apple-system,
+    sans-serif;
+  color: #111;
+  background-color: #363636;
+  background-image:
+    radial-gradient(ellipse 50% 95% at 50% 25%, #0000, #0005),
+    radial-gradient(circle at 10px 6px, #ffffff08, #fff0 4px),
+    radial-gradient(
+      circle at 10px 9.5px,
+      #363636 5.5px,
+      #383838 6.5px,
+      #36363600 7px
+    ),
+    radial-gradient(circle at 10px 9px, #505050 6.5px, #50505000 7.5px),
+    radial-gradient(circle at 10px 10.25px, #202020 6.75px, #20202000 8px);
+  background-size:
+    100% 100%,
+    20px 20px,
+    20px 20px,
+    20px 20px,
+    20px 20px;
+  background-position:
+    center,
+    -10px 0,
+    -10px 0,
+    -10px 0,
+    -10px 0;
+  background-attachment: fixed;
+  font-size: 13px;
+  line-height: 16px;
+  font-synthesis: none;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --control-height: 22px;
+  --button-height: 21px;
+  --progress-height: 17px;
+  --block-gap: var(--space-4);
+  /* Gaps between icons and text: 8px for 16px icons, 12px for 32px icons and
+     16px for 64px icons. Larger icons get more space. */
+  --icon-gap: var(--space-2);
+  --page-padding: var(--space-5);
+  --label-width: 84px;
+  --box-inset: 17px;
+  --form-gap: var(--space-2);
+  --page-height: 364px;
+  --muted: #444;
+  --disabled: #9a9a9a;
+  --surface: #ededed;
+  --small-font-size: 11px;
+  --small-line-height: 14px;
+  --caution-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe680'/%3E%3Cstop offset='1' stop-color='%23f2b400'/%3E%3C/linearGradient%3E%3Cpath d='M8 1.2 15.2 14.3H.8Z' fill='url(%23g)' stroke='%239a6b00' stroke-linejoin='round'/%3E%3Cpath d='M8 5.5v4.5' stroke='%23222' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='12.2' r='1' fill='%23222'/%3E%3C/svg%3E");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  padding: var(--space-6);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: default;
+}
+
+:is(button, input, select):disabled,
+.checkbox-label:has(:disabled) {
+  color: var(--disabled);
+}
+
+/* We add var(--focus-ring) to each control's box-shadow list to draw the glow
+   over the inset and drop shadows without replacing them. */
+@property --focus-ring {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+
+button:focus-visible,
+[tabindex]:focus-visible,
+input:focus,
+select:focus {
+  outline: none;
+  --focus-ring:
+    0 0 0 1px #9db7ce, 0 0 0 2px #92b9db, 0 0 0 3px #afc9e0, 0 0 0 4px #cbd8e3;
+}
+
+select:focus {
+  border-color: #8daac4;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+.window {
+  anchor-name: --window;
+  position: relative;
+  isolation: isolate;
+  width: min(584px, 100%);
+  aspect-ratio: 4 / 3;
+  min-height: calc(
+    var(--page-height) + var(--page-padding) * 2 + var(--button-height)
+  );
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow:
+    0 12px 30px #0005,
+    0 1px 3px #0004;
+}
+
+.pages {
+  flex: 1;
+  min-height: var(--page-height);
+  display: grid;
+  padding: var(--page-padding) var(--page-padding) 0;
+}
+
+#connection-form {
+  position: relative;
+}
+
+fieldset {
+  display: grid;
+  gap: var(--block-gap);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+legend {
+  padding: 0;
+  margin: 0 0 var(--space-1);
+}
+
+/* Border plus padding equals --box-inset. With the same inset, we can line up
+   rows outside the box with rows inside. */
+.group-box {
+  display: grid;
+  gap: var(--space-3);
+  padding: calc(var(--box-inset) - 1px);
+  border: 1px solid #c4c4c4;
+  border-top-color: #9e9e9e;
+  border-bottom-color: #d6d6d6;
+  border-radius: 6px;
+  background: #e5e5e5;
+  box-shadow:
+    inset 0 1px 2px #0002,
+    0 1px 0 #fff8;
+}
+
+#connection-fields > .form-row {
+  padding-inline: var(--box-inset);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: var(--label-width) minmax(0, 1fr);
+  gap: var(--form-gap);
+  align-items: baseline;
+}
+
+.form-row > label {
+  text-align: right;
+}
+
+input:not([type="checkbox"]),
+select {
+  width: 100%;
+  min-width: 0;
+  height: var(--control-height);
+  padding: 1px 4px;
+  border: 1px solid #b3b3b3;
+  border-top-color: #888;
+  border-radius: 1px;
+  background: #fff;
+  box-shadow:
+    var(--focus-ring),
+    inset 0 1px 2px #0003;
+}
+
+input:not([type="checkbox"]):disabled,
+select:disabled {
+  border-color: #d0d0d0;
+  border-top-color: #b5b5b5;
+}
+
+input::placeholder {
+  color: #777;
+}
+
+input:disabled::placeholder {
+  color: #bdbdbd;
+}
+
+/* In Mac OS X 10.3, popups are one pixel shorter than text fields. */
+select {
+  appearance: none;
+  height: var(--button-height);
+  padding: 1px 24px 1px 28px;
+  border-radius: 4px;
+  border-color: #8b8b8b #8b8b8b #515151;
+  background: linear-gradient(#fff, #f4f4f4 45%, #dedede 55%, #fff);
+  box-shadow:
+    var(--focus-ring),
+    0 1px 1px #0002,
+    inset 0 1px #fff;
+  text-overflow: ellipsis;
+}
+
+.folder-picker {
+  position: relative;
+}
+
+.folder-picker::after {
+  --arrow: #173d60;
+  --gel: linear-gradient(#dee2f4, #8bbbee 49%, #64a8f2 50%, #bbffff);
+
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 1px 1px 1px auto;
+  width: 18px;
+  border-left: 1px solid #000059;
+  border-radius: 0 3px 3px 0;
+  background:
+    linear-gradient(135deg, transparent 50%, var(--arrow) 50%) 5px 5px / 4px 4px
+      no-repeat,
+    linear-gradient(225deg, transparent 50%, var(--arrow) 50%) 9px 5px / 4px 4px
+      no-repeat,
+    linear-gradient(45deg, transparent 50%, var(--arrow) 50%) 5px 12px / 4px 4px
+      no-repeat,
+    linear-gradient(315deg, transparent 50%, var(--arrow) 50%) 9px 12px / 4px
+      4px no-repeat,
+    var(--gel);
+}
+
+.folder-picker:has(select:disabled)::after {
+  --arrow: var(--disabled);
+  --gel: linear-gradient(#fbfbfb, #ececec 45%, #e0e0e0 50%, #f6f6f6);
+
+  border-left-color: #c4c4c4;
+}
+
+.folder-icon {
+  position: absolute;
+  pointer-events: none;
+  top: 7px;
+  left: 7px;
+  width: 15px;
+  height: 10px;
+  border: 1px solid #6894ab;
+  border-radius: 1px;
+  background: linear-gradient(#c8e5f2, #8fbdd5);
+}
+
+.folder-icon::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -1px;
+  width: 7px;
+  height: 3px;
+  border: 1px solid #6894ab;
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+  background: #c8e5f2;
+}
+
+.password-group {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border: 1px solid #929292;
+  border-radius: 3px;
+  background: linear-gradient(#e3e3e3, #fafafa 55%, #fff);
+  box-shadow:
+    var(--focus-ring),
+    inset 0 1px 1px #0002,
+    0 1px 1px #0002;
+}
+
+input[type="checkbox"]:checked {
+  border-color: #00006a #3a4c7a #272727;
+  background: linear-gradient(#d3e0f3, #89b7e6 55%, #a6f4ff 80%, #baffff);
+  box-shadow:
+    var(--focus-ring),
+    inset 0 1px 1px #fff9,
+    0 1px 1px #0003;
+}
+
+input[type="checkbox"]:disabled {
+  border-color: #c4c4c4;
+  background: linear-gradient(#f0f0f0, #fafafa 55%, #fff);
+}
+
+input[type="checkbox"]:checked:disabled {
+  border-color: #b9c6d1;
+  background: linear-gradient(#eef6fd, #cfe1f0 48%, #dbebf7 52%, #f2f9ff);
+}
+
+input[type="checkbox"]:checked:disabled::after {
+  border-color: var(--disabled);
+}
+
+input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: -4px;
+  width: 5px;
+  height: 12px;
+  border: solid #202b34;
+  border-width: 0 2px 2px 0;
+  transform: rotate(40deg);
+}
+
+/* Aqua dialog buttons are about 88px wide for short labels and wider for long
+   ones. We use a minimum width to leave room for longer labels. */
+.button {
+  min-width: 88px;
+  height: var(--button-height);
+  padding: 0 14px 1px;
+  border: 1px solid;
+  border-color: #5e5e5e #6e6e6e #606060;
+  border-radius: 11px;
+  background: linear-gradient(#f9f9f9, #ececec 49%, #d7d7d7 50%, #fff);
+  box-shadow:
+    var(--focus-ring),
+    inset 0 1px 1px #fff,
+    0 1px 2px #0004;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.button:disabled {
+  border-color: #ababab;
+}
+
+/* In Aqua, the same blue gel is used for pressed push buttons and the default
+   button. */
+.button:active:enabled,
+.button-primary:enabled {
+  color: #000;
+  border-color: #272798 #3c4a8c #616161;
+  background: linear-gradient(
+    #c7d3ec,
+    #93bfec 49%,
+    #69a9ec 50%,
+    #8ac8ff 75%,
+    #aaf5ff
+  );
+  box-shadow:
+    var(--focus-ring),
+    inset 0 1px 1px #ffffffb3,
+    0 1px 2px #0004;
+}
+
+.button-primary:enabled {
+  animation: default-button-pulse 0.5s ease-in-out infinite alternate;
+}
+
+.button-primary:active:enabled {
+  border-color: #1d1d78 #2c3a7c #4a4a4a;
+  background: linear-gradient(
+    #a9b9e0,
+    #6f9fe0 49%,
+    #3f84e0 50%,
+    #5fa8f4 75%,
+    #7fd0ff
+  );
+  animation: none;
+}
+
+@keyframes default-button-pulse {
+  to {
+    filter: brightness(1.08) saturate(0.85);
+  }
+}
+
+#connection-error {
+  position: absolute;
+  top: calc(100% + var(--block-gap));
+  left: calc(var(--box-inset) + var(--label-width) + var(--form-gap));
+  right: var(--box-inset);
+}
+
+.preview-page {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--block-gap);
+}
+
+.totals-box {
+  padding-block: 2px;
+}
+
+.sync-details {
+  font-variant-numeric: tabular-nums;
+}
+
+.sync-details > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  height: 32px;
+}
+
+/* With a shadow for the separator, we don't lose a pixel of row height. Each
+   row stays 32px tall with the 16px icon on whole pixels. */
+.sync-details > div:not(:last-child) {
+  box-shadow: 0 1px #d3d3d3;
+}
+
+.sync-details dt {
+  display: flex;
+  align-items: center;
+  gap: var(--icon-gap);
+}
+
+.sync-details dd {
+  white-space: nowrap;
+}
+
+.detail-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.destination-heading {
+  font-size: 17px;
+  line-height: 25px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* To avoid layout jumps as files change, we keep folder names and progress text
+   on one line and truncate long names. */
+.destination-heading strong,
+#status-message,
+.secondary {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The icon art is centered in a 32px square. We can overlap the top and bottom
+   padding without changing the row height. */
+.destination-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  margin-block: -4px -3px;
+}
+
+/* We fill the remaining page space with the status block. Long errors can then
+   be scrolled above the buttons without overlapping them. */
+.sync-status {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto var(--progress-height) minmax(0, 1fr);
+  gap: var(--space-1);
+  font-size: var(--small-font-size);
+}
+
+.status-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+#status-message {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* On the shared baseline, the smaller text's line box extends below the status
+   text. With a tighter line height, the row keeps its height when the
+   percentage appears, so the progress bar doesn't move. */
+#progress-percent {
+  flex-shrink: 0;
+  line-height: 1;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+progress {
+  width: 100%;
+  height: var(--progress-height);
+  border-radius: 1px;
+  overflow: hidden;
+  background: var(--progress-track);
+  box-shadow:
+    0 0 1px #0000004d,
+    0 1px 0 #00000024;
+}
+
+progress::-webkit-progress-bar {
+  background: var(--progress-track);
+}
+
+progress::-webkit-progress-value {
+  background: var(--progress-pixels);
+}
+
+progress:indeterminate {
+  background: var(--progress-stripes);
+  animation: progress-stripes 0.8s linear infinite;
+}
+
+progress:indeterminate::-webkit-progress-bar {
+  background: transparent;
+}
+
+@keyframes progress-stripes {
+  to {
+    background-position-x: 32px;
+  }
+}
+
+.secondary {
+  color: var(--muted);
+}
+
+/* In Aqua, problems are shown in black beside a yellow caution icon. */
+.notice {
+  font-size: var(--small-font-size);
+  line-height: var(--small-line-height);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+.notice:not(:empty) {
+  padding-left: calc(16px + var(--icon-gap));
+  background: var(--caution-icon) no-repeat 0 0 / 16px 16px;
+}
+
+#preview-error {
+  align-self: start;
+  max-height: 100%;
+  box-shadow: var(--focus-ring);
+}
+
+/* An Aqua sheet is attached to the window's top edge, with no dimming of the
+   page. The anchored position is updated only on opening. We block page
+   scrolling while the sheet is open to keep it in place. */
+:root:has(.sheet:modal) {
+  overflow: hidden;
+}
+
+.sheet {
+  position-anchor: --window;
+  inset: max(0px, anchor(top)) 0 auto;
+  width: min(480px, 100% - 2 * var(--page-padding));
+  margin: 0 auto;
+  padding: var(--page-padding);
+  border: 0;
+  border-radius: 0 0 4px 4px;
+  background: var(--surface);
+  color: inherit;
+  box-shadow:
+    0 0 0 1px #0003,
+    0 8px 20px #0006;
+  animation: sheet-in 0.2s ease-out;
+}
+
+.sheet[open] {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.sheet::backdrop {
+  background: transparent;
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+.sheet-body {
+  display: flex;
+  align-items: start;
+  gap: var(--space-4);
+}
+
+/* A 64px icon is used in Aqua alerts and sheets. */
+.caution-icon {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  background: var(--caution-icon) 0 0 / 64px 64px no-repeat;
+}
+
+.sheet-content {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.sheet h2 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.sheet-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.list-view {
+  max-height: 160px;
+  overflow: auto;
+  border: 1px solid #8c8c8c;
+  background: #fff;
+}
+
+/* With separate borders, we keep the header at 17px (like an Aqua table header)
+   and each row on whole pixels. */
+.list-view table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--small-font-size);
+  line-height: var(--small-line-height);
+}
+
+.list-view th {
+  position: sticky;
+  top: 0;
+  padding: 1px var(--space-1);
+  border-bottom: 1px solid #8c8c8c;
+  background: linear-gradient(#fff, #ededed 50%, #dedede 51%, #f4f4f4);
+  font-weight: normal;
+  text-align: left;
+}
+
+.list-view th:first-child {
+  width: 38%;
+}
+
+.list-view th + th {
+  border-left: 1px solid #b3b3b3;
+}
+
+.list-view td {
+  padding: 1px var(--space-1);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.list-view tbody tr:nth-child(even) {
+  background: #edf3fe;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--page-padding);
+}
+
+#cancel {
+  visibility: hidden;
+}
+
+.footer[data-cancel="true"] #cancel {
+  visibility: visible;
+}
+
+.footer-end {
+  display: grid;
+  grid-auto-flow: column;
+  gap: var(--space-3);
+}
+
+/* We put Cancel and the primary button in the same cell on the second step to
+   give them equal widths and keep the gap to Back unchanged. */
+.footer[data-step="2"] .footer-end > * {
+  grid-area: 1 / 1;
+}
+
+.footer[data-step="2"][data-cancel="true"] #primary {
+  visibility: hidden;
+}
+
+/* In Aqua, the far left of the button row is reserved for an extra action. */
+#show-skipped {
+  margin-right: auto;
+}
+
+@media (max-width: 480px) {
+  :root {
+    --page-padding: var(--space-4);
+  }
+
+  body {
+    padding: var(--space-4) var(--space-2);
+  }
+
+  /* Three buttons won't fit on a phone screen at Aqua's minimum width. */
+  .button {
+    min-width: 0;
+    padding-inline: var(--space-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  progress:indeterminate,
+  .button-primary:enabled,
+  .sheet {
+    animation: none;
+  }
+}

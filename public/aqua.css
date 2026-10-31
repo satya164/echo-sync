@@ -1,0 +1,517 @@
+/* Pixel rows for the regular Aqua progress bar, measured from the image in
+   Apple's archived "About Progress Indicators" guide. The bar is 17px tall,
+   with the fill repeated every 16px. We use integer CSS pixel coordinates to
+   avoid resampling the rows. */
+:root {
+  --progress-track: linear-gradient(
+    #a5a5a5 0px 1px,
+    #d6d6d6 1px 2px,
+    #e7e7e7 2px 5px,
+    #dedede 5px 8px,
+    #e7e7e7 8px 9px,
+    #efefef 9px 10px,
+    #f7f7f7 10px 14px,
+    #fff 14px 15px,
+    #cecece 15px 16px,
+    #a5a5a5 16px 17px
+  );
+
+  --progress-pixels:
+    linear-gradient(
+        to right,
+        #215abd 0px 2px,
+        #2152bd 2px 4px,
+        #184abd 4px 5px,
+        #214ab5 5px 6px,
+        #2142b5 6px 10px,
+        #1842b5 10px 11px,
+        #184ab5 11px 12px,
+        #2152bd 12px 15px,
+        #185abd 15px 16px
+      )
+      0 0px / 16px 1px repeat-x,
+    linear-gradient(
+        to right,
+        #5a8cd6 0px 4px,
+        #5a84ce 4px 12px,
+        #5a84d6 12px 13px,
+        #5a8cd6 13px 16px
+      )
+      0 1px / 16px 1px repeat-x,
+    linear-gradient(
+        to right,
+        #84b5e7 0px 2px,
+        #84ade7 2px 4px,
+        #84adde 4px 5px,
+        #7badde 5px 6px,
+        #84adde 6px 8px,
+        #84a5de 8px 10px,
+        #84adde 10px 14px,
+        #84ade7 14px 16px
+      )
+      0 2px / 16px 1px repeat-x,
+    linear-gradient(
+        to right,
+        #94bde7 0px 2px,
+        #8cbde7 2px 4px,
+        #8cb5e7 4px 11px,
+        #8cbde7 11px 12px,
+        #8cb5e7 12px 13px,
+        #8cbde7 13px 14px,
+        #94bde7 14px 16px
+      )
+      0 3px / 16px 1px repeat-x,
+    linear-gradient(
+        to right,
+        #94bde7 0px 2px,
+        #8cbde7 2px 4px,
+        #8cb5e7 4px 6px,
+        #84b5e7 6px 10px,
+        #8cb5e7 10px 13px,
+        #8cbde7 13px 14px,
+        #94bde7 14px 16px
+      )
+      0 4px / 16px 1px repeat-x,
+    linear-gradient(
+        to right,
+        #8cb5e7 0px 2px,
+        #84b5e7 2px 4px,
+        #7bade7 4px 7px,
+        #73ade7 7px 9px,
+        #7bade7 9px 12px,
+        #84ade7 12px 13px,
+        #84b5e7 13px 16px
+      )
+      0 5px / 16px 1px repeat-x,
+    linear-gradient(
+        to right,
+        #73ade7 0px 1px,
+        #6ba5e7 1px 2px,
+        #73a5e7 2px 3px,
+        #6ba5e7 3px 4px,
+        #63a5e7 4px 5px,
+        #639ce7 5px 6px,
+        #5a9cde 6px 9px,
+        #639cde 9px 10px,
+        #5a9ce7 10px 11px,
+        #639ce7 11px 12px,
+        #6ba5e7 12px 16px
+      )
+      0 6px / 16px 1px repeat-x,
+    linear-gradient(
+        to right,
+        #5a9ce7 0px 1px,
+        #529ce7 1px 2px,
+        #5294e7 2px 4px,
+        #4a94e7 4px 5px,
+        #428cde 5px 6px,
+        #428ce7 6px 7px,
+        #428cde 7px 8px,
+        #3984de 8px 9px,
+        #428cde 9px 12px,
+        #4a94e7 12px 13px,
+        #5294e7 13px 16px
+      )
+      0 7px / 16px 1px repeat-x,
+    linear-gradient(
+        to right,
+        #4a94ef 0px 2px,
+        #4294e7 2px 4px,
+        #428ce7 4px 5px,
+        #398ce7 5px 7px,
+        #3184e7 7px 8px,
+        #3184de 8px 9px,
+        #3184e7 9px 10px,
+        #398ce7 10px 12px,
+        #428ce7 12px 13px,
+        #4294e7 13px 14px,
+        #4294ef 14px 15px,
+        #4a94e7 15px 16px
+      )
+      0 8px / 16px 1px repeat-x,
+    linear-gradient(
+        to right,
+        #5aa5f7 0px 1px,
+        #52a5f7 1px 2px,
+        #529cf7 2px 3px,
+        #4a9cef 3px 4px,
+        #4a9cf7 4px 5px,
+        #4294ef 5px 7px,
+        #398cef 7px 9px,
+        #428cef 9px 10px,
+        #4294ef 10px 12px,
+        #4a94f7 12px 13px,
+        #4a9cf7 13px 14px,
+        #529cf7 14px 15px,
+        #5aa5f7 15px 16px
+      )
+      0 9px / 16px 1px repeat-x,
+    linear-gradient(
+        to right,
+        #6bb5ff 0px 1px,
+        #63adff 1px 2px,
+        #5aadff 2px 3px,
+        #5aa5ff 3px 5px,
+        #52a5ff 5px 6px,
+        #4a9cff 6px 8px,
+        #429cf7 8px 9px,
+        #4a9cff 9px 10px,
+        #52a5ff 10px 12px,
+        #5aa5ff 12px 13px,
+        #52a5ff 13px 14px,
+        #5aadff 14px 15px,
+        #63adff 15px 16px
+      )
+      0 10px / 16px 1px repeat-x,
+    linear-gradient(
+        to right,
+        #73bdff 0px 2px,
+        #6bb5ff 2px 3px,
+        #63b5ff 3px 5px,
+        #5aadff 5px 7px,
+        #52a5ff 7px 10px,
+        #5aadff 10px 12px,
+        #63adff 12px 13px,
+        #63b5ff 13px 15px,
+        #6bbdff 15px 16px
+      )
+      0 11px / 16px 1px repeat-x,
+    linear-gradient(
+        to right,
+        #7bc6ff 0px 2px,
+        #73c6ff 2px 3px,
+        #6bbdff 3px 6px,
+        #63b5ff 6px 8px,
+        #5ab5ff 8px 10px,
+        #63b5ff 10px 11px,
+        #63bdff 11px 12px,
+        #6bbdff 12px 13px,
+        #73c6ff 13px 15px,
+        #7bc6ff 15px 16px
+      )
+      0 12px / 16px 1px repeat-x,
+    linear-gradient(
+        to right,
+        #84d6ff 0px 2px,
+        #7bceff 2px 3px,
+        #73ceff 3px 4px,
+        #73c6ff 4px 6px,
+        #6bbdff 6px 8px,
+        #63bdff 8px 9px,
+        #6bbdff 9px 10px,
+        #6bc6ff 10px 11px,
+        #73c6ff 11px 13px,
+        #7bceff 13px 15px,
+        #84ceff 15px 16px
+      )
+      0 13px / 16px 1px repeat-x,
+    linear-gradient(
+        to right,
+        #8cd6ff 0px 2px,
+        #7bceff 2px 4px,
+        #7bc6ff 4px 5px,
+        #73c6ff 5px 7px,
+        #6bc6ff 7px 8px,
+        #6bbdff 8px 9px,
+        #73c6ff 9px 12px,
+        #7bceff 12px 13px,
+        #84ceff 13px 15px,
+        #84d6ff 15px 16px
+      )
+      0 14px / 16px 1px repeat-x,
+    linear-gradient(
+        to right,
+        #84ceff 0px 1px,
+        #84c6ff 1px 2px,
+        #7bc6ff 2px 4px,
+        #73c6ff 4px 5px,
+        #73bdff 5px 7px,
+        #6bb5ff 7px 9px,
+        #6bbdff 9px 10px,
+        #73bdff 10px 12px,
+        #73c6ff 12px 13px,
+        #7bc6ff 13px 14px,
+        #84ceff 14px 15px,
+        #84c6ff 15px 16px
+      )
+      0 15px / 16px 1px repeat-x,
+    linear-gradient(to right, #a5a5a5 0px 16px) 0 16px / 16px 1px repeat-x;
+
+  /* The striped bar from the same Apple guide, with one gradient per pixel row.
+     We blend each row's own blue and background with the same falloff. At 45
+     degrees, the gradients repeat every 32px across for a loop with no seam. */
+  --progress-stripes:
+    repeating-linear-gradient(
+        45deg,
+        #2232a4 0px,
+        #2131a5,
+        #2433a4,
+        #313e9f,
+        #505894,
+        #6d7089,
+        #7a7a84,
+        #7b7b84,
+        #797985,
+        #6b6e8a,
+        #4b5496,
+        #2f3ca0,
+        #2232a4 22.63px
+      )
+      0 0px / 32px 1px repeat-x,
+    repeating-linear-gradient(
+        45deg,
+        #6070c5 0px,
+        #5a6bc6,
+        #5b6cc6,
+        #6473c5,
+        #7f89c3,
+        #a4a8bf,
+        #b8b9bd,
+        #bdbdbd,
+        #bdbdbd,
+        #b3b4be,
+        #979ec0,
+        #727fc4,
+        #6070c5 22.63px
+      )
+      0 1px / 32px 1px repeat-x,
+    repeating-linear-gradient(
+        45deg,
+        #8ca2dd 0px,
+        #859dde,
+        #849cde,
+        #899fde,
+        #98aadc,
+        #b7c0d9,
+        #cdd0d7,
+        #d6d6d6,
+        #d6d6d6,
+        #d2d3d6,
+        #c1c7d8,
+        #a2b1db,
+        #8ca2dd 22.63px
+      )
+      0 2px / 32px 1px repeat-x,
+    repeating-linear-gradient(
+        45deg,
+        #9bb6de 0px,
+        #8eaede,
+        #8cadde,
+        #8daede,
+        #98b4de,
+        #b2c4de,
+        #d0d5de,
+        #dcddde,
+        #dedede,
+        #dddede,
+        #d1d7de,
+        #b7c7de,
+        #9bb6de 22.63px
+      )
+      0 3px / 32px 1px repeat-x,
+    repeating-linear-gradient(
+        45deg,
+        #97bbde 0px,
+        #82b1de,
+        #7cadde,
+        #7cadde,
+        #84b1de,
+        #9bbdde,
+        #c1d0de,
+        #d7dbde,
+        #dedede,
+        #dedede,
+        #d5dade,
+        #bdcede,
+        #97bbde 22.63px
+      )
+      0 4px / 32px 1px repeat-x,
+    repeating-linear-gradient(
+        45deg,
+        #97b4db 0px,
+        #79a3dd,
+        #6d9dde,
+        #6b9cde,
+        #709fde,
+        #82a8dc,
+        #a9bdd9,
+        #c8cfd7,
+        #d5d6d6,
+        #d6d6d6,
+        #d2d4d6,
+        #bfcad8,
+        #97b4db 22.63px
+      )
+      0 5px / 32px 1px repeat-x,
+    repeating-linear-gradient(
+        45deg,
+        #96b2d1 0px,
+        #669ad4,
+        #508fd6,
+        #4a8cd6,
+        #4c8dd6,
+        #5b94d5,
+        #81a7d3,
+        #b2c0d0,
+        #c9ccce,
+        #cecece,
+        #cdcece,
+        #bdc5cf,
+        #96b2d1 22.63px
+      )
+      0 6px / 32px 1px repeat-x,
+    repeating-linear-gradient(
+        45deg,
+        #9bb3d0 0px,
+        #5991d3,
+        #307bd5,
+        #2374d6,
+        #2274d6,
+        #2e7ad5,
+        #528dd4,
+        #94afd1,
+        #bfc6cf,
+        #cdcece,
+        #cecece,
+        #c2c8cf,
+        #9bb3d0 22.63px
+      )
+      0 7px / 32px 1px repeat-x,
+    repeating-linear-gradient(
+        45deg,
+        #b3c3d6 0px,
+        #6d9dd6,
+        #2e7bd6,
+        #136dd6,
+        #106bd6,
+        #166ed6,
+        #337ed6,
+        #78a3d6,
+        #b8c6d6,
+        #d5d5d6,
+        #d6d6d6,
+        #d2d4d6,
+        #b3c3d6 22.63px
+      )
+      0 8px / 32px 1px repeat-x,
+    repeating-linear-gradient(
+        45deg,
+        #c9dbe7 0px,
+        #93bbe7,
+        #4990e7,
+        #237ae7,
+        #1973e7,
+        #1a74e7,
+        #2c7fe7,
+        #619ee7,
+        #acc9e7,
+        #d4e1e7,
+        #dee7e7,
+        #dde6e7,
+        #c9dbe7 22.63px
+      )
+      0 9px / 32px 1px repeat-x,
+    repeating-linear-gradient(
+        45deg,
+        #e5eaef 0px,
+        #bdd4ef,
+        #72acef,
+        #3d8fef,
+        #2b85ef,
+        #2a84ef,
+        #348aef,
+        #5a9eef,
+        #a4c6ef,
+        #dae4ef,
+        #eeeeef,
+        #efefef,
+        #e5eaef 22.63px
+      )
+      0 10px / 32px 1px repeat-x,
+    repeating-linear-gradient(
+        45deg,
+        #fefeff 0px,
+        #e0edff,
+        #9dc8ff,
+        #55a0ff,
+        #378fff,
+        #318cff,
+        #348eff,
+        #509eff,
+        #92c2ff,
+        #dbebff,
+        #fbfdff,
+        #fff,
+        #fefeff 22.63px
+      )
+      0 11px / 32px 1px repeat-x,
+    repeating-linear-gradient(
+        45deg,
+        #feffff 0px,
+        #eef6ff,
+        #bcdeff,
+        #71b8ff,
+        #47a3ff,
+        #3a9dff,
+        #3b9dff,
+        #4aa5ff,
+        #7abcff,
+        #c5e2ff,
+        #f1f8ff,
+        #fff,
+        #feffff 22.63px
+      )
+      0 12px / 32px 1px repeat-x,
+    repeating-linear-gradient(
+        45deg,
+        #fff 0px,
+        #f8fcff,
+        #d6ecff,
+        #90caff,
+        #5ab0ff,
+        #45a6ff,
+        #42a5ff,
+        #4aa9ff,
+        #6ab8ff,
+        #afd9ff,
+        #e7f3ff,
+        #fefeff,
+        #fff 22.63px
+      )
+      0 13px / 32px 1px repeat-x,
+    repeating-linear-gradient(
+        45deg,
+        #fff 0px,
+        #fefeff,
+        #e8f3ff,
+        #b2d9ff,
+        #70b8ff,
+        #52a9ff,
+        #4aa5ff,
+        #4da6ff,
+        #61b0ff,
+        #95caff,
+        #d8ecff,
+        #f9fcff,
+        #fff 22.63px
+      )
+      0 14px / 32px 1px repeat-x,
+    repeating-linear-gradient(
+        45deg,
+        #eeefef 0px,
+        #efefef,
+        #e4eaf0,
+        #bfd9f4,
+        #80bdfa,
+        #58abfe,
+        #4ca6ff,
+        #4ba5ff,
+        #56aafe,
+        #78bafa,
+        #b7d6f4,
+        #e1e9f0,
+        #eeefef 22.63px
+      )
+      0 15px / 32px 1px repeat-x,
+    linear-gradient(#a5a5a5 0 0) 0 16px / 100% 1px repeat-x;
+}

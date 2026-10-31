@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Echo Sync</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/aqua.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main class="window" aria-label="Echo Sync">
+      <div class="pages">
+        <section id="connection-page" aria-label="Connection">
+          <form id="connection-form">
+            <fieldset id="connection-fields" disabled>
+              <fieldset>
+                <legend>Navidrome</legend>
+                <div class="group-box">
+                  <div class="form-row">
+                    <label for="server">Server:</label
+                    ><input
+                      id="server"
+                      type="url"
+                      autocomplete="url"
+                      placeholder="https://music.example.com"
+                      required
+                    />
+                  </div>
+                  <div class="form-row">
+                    <label for="username">Username:</label
+                    ><input id="username" autocomplete="username" required />
+                  </div>
+                  <div class="form-row">
+                    <label for="password">Password:</label>
+                    <div class="password-group">
+                      <input
+                        id="password"
+                        type="password"
+                        autocomplete="current-password"
+                        required
+                      />
+                      <label class="checkbox-label"
+                        ><input id="show-password" type="checkbox" />Show
+                        password</label
+                      >
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <label for="music-folder">Source:</label>
+                    <input
+                      id="music-folder"
+                      value="/music"
+                      title="Source folder path used by Navidrome"
+                      autocomplete="off"
+                      spellcheck="false"
+                      required
+                    />
+                  </div>
+                </div>
+              </fieldset>
+              <div class="form-row">
+                <label for="destination">Destination:</label>
+                <div class="folder-picker">
+                  <span class="folder-icon"></span>
+                  <select id="destination">
+                    <option id="current-folder" value="current">None</option>
+                    <option id="other-folder" value="other">Choose…</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+            <p id="connection-error" class="notice" role="alert"></p>
+          </form>
+        </section>
+        <section
+          id="preview-page"
+          class="preview-page"
+          aria-label="Preview and sync"
+          hidden
+        >
+          <div class="destination-heading">
+            <img class="destination-icon" src="/icons/destination.svg" alt="" />
+            <strong id="destination-name">Destination</strong>
+          </div>
+          <div class="group-box totals-box">
+            <dl class="sync-details" aria-label="Sync totals">
+              <div>
+                <dt>
+                  <img
+                    class="detail-icon"
+                    src="/icons/required.svg"
+                    alt=""
+                  />Required
+                </dt>
+                <dd><strong id="required-space">—</strong></dd>
+              </div>
+              <div>
+                <dt>
+                  <img
+                    class="detail-icon"
+                    src="/icons/tracks.svg"
+                    alt=""
+                  />Tracks
+                </dt>
+                <dd><strong id="track-count">— / —</strong></dd>
+              </div>
+              <div>
+                <dt>
+                  <img
+                    class="detail-icon"
+                    src="/icons/playlists.svg"
+                    alt=""
+                  />Playlists
+                </dt>
+                <dd><strong id="playlist-count">— / —</strong></dd>
+              </div>
+              <div>
+                <dt>
+                  <img
+                    class="detail-icon"
+                    src="/icons/lyrics.svg"
+                    alt=""
+                  />Lyrics
+                </dt>
+                <dd><strong id="lyrics-count">— / —</strong></dd>
+              </div>
+              <div>
+                <dt title="Tracks to convert to FLAC">
+                  <img
+                    class="detail-icon"
+                    src="/icons/convert.svg"
+                    alt=""
+                  />Convert
+                </dt>
+                <dd><strong id="conversion-count">— / —</strong></dd>
+              </div>
+              <div>
+                <dt title="Files and folders to remove from the destination">
+                  <img
+                    class="detail-icon"
+                    src="/icons/remove.svg"
+                    alt=""
+                  />Remove
+                </dt>
+                <dd><strong id="removal-count">— / —</strong></dd>
+              </div>
+            </dl>
+          </div>
+          <p id="phase-status" class="visually-hidden" role="status"></p>
+          <div class="sync-status">
+            <div class="status-row">
+              <p id="status-message">Reading library…</p>
+              <span id="progress-percent"></span>
+            </div>
+            <progress
+              id="sync-meter"
+              max="100"
+              aria-label="Sync progress"
+            ></progress>
+            <p id="progress-detail" class="secondary"></p>
+            <p id="preview-error" class="notice" role="alert" tabindex="0"></p>
+          </div>
+        </section>
+      </div>
+      <footer id="buttons" class="footer">
+        <button id="show-skipped" class="button" type="button" hidden>
+          Show Skipped…
+        </button>
+        <button id="back" class="button" type="button" hidden>Back</button>
+        <span class="footer-end">
+          <button id="cancel" class="button" type="button">Cancel</button>
+          <button
+            id="primary"
+            class="button button-primary"
+            type="submit"
+            form="connection-form"
+            disabled
+          >
+            Continue
+          </button>
+        </span>
+      </footer>
+    </main>
+    <dialog id="skipped-sheet" class="sheet" aria-labelledby="skipped-title">
+      <div class="sheet-body">
+        <span class="caution-icon"></span>
+        <div class="sheet-content">
+          <h2 id="skipped-title">Some items weren’t synced</h2>
+          <div class="list-view">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Item</th>
+                  <th scope="col">Reason</th>
+                </tr>
+              </thead>
+              <tbody id="skipped-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <form method="dialog" class="sheet-buttons">
+        <button class="button button-primary">OK</button>
+      </form>
+    </dialog>
+    <dialog id="removal-sheet" class="sheet" aria-labelledby="removal-title">
+      <div class="sheet-body">
+        <span class="caution-icon"></span>
+        <div class="sheet-content">
+          <h2 id="removal-title">Some files will be removed</h2>
+          <div class="list-view">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">File</th>
+                </tr>
+              </thead>
+              <tbody id="removal-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <form method="dialog" class="sheet-buttons">
+        <button class="button" value="remove">Remove and Sync</button>
+        <button class="button button-primary" value="cancel" autofocus>
+          Cancel
+        </button>
+      </form>
+    </dialog>
+  </body>
+</html>

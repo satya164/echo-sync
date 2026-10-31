@@ -1,0 +1,41 @@
+{
+  "name": "echo-sync",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@11.6.2",
+  "engines": {
+    "node": ">=24.4"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@types/wicg-file-system-access": "^2023.10.7",
+    "eslint": "^10.14.0",
+    "eslint-config-satya164": "^5.3.0",
+    "eslint-plugin-format": "^2.0.1",
+    "prettier": "^3.6.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.5"
+  },
+  "dependencies": {
+    "@mediabunny/flac-encoder": "^1.65.0",
+    "@noble/hashes": "^2.4.0",
+    "idb-keyval": "^6.3.0",
+    "mediabunny": "^1.65.0",
+    "music-metadata": "^12.3.3",
+    "valibot": "^1.5.0"
+  },
+  "prettier": {
+    "quoteProps": "as-needed",
+    "tabWidth": 2,
+    "useTabs": false,
+    "singleQuote": true,
+    "trailingComma": "es5"
+  }
+}

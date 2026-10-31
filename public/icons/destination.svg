@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="back" x2="0" y2="1">
+      <stop stop-color="#bfe0f2" />
+      <stop offset="1" stop-color="#7fb2d0" />
+    </linearGradient>
+    <linearGradient id="front" x2="0" y2="1">
+      <stop stop-color="#e6f5fd" />
+      <stop offset=".5" stop-color="#b3daef" />
+      <stop offset="1" stop-color="#86bcdc" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="1" stdDeviation=".8" flood-opacity=".35" />
+    </filter>
+    <linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="30">
+      <stop stop-color="#8fd4fb" />
+      <stop offset=".5" stop-color="#288ed6" />
+      <stop offset="1" stop-color="#0757a1" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(-1.5 -1.5)">
+  <path d="M4.5 5.5h7l2 2.5h14q1.5 0 1.5 1.5V25H3V7q0-1.5 1.5-1.5Z" fill="url(#back)" stroke="#5a8aab" stroke-linejoin="round" filter="url(#shadow)" />
+  <path d="M3 11.5h26V26q0 1.5-1.5 1.5h-23Q3 27.5 3 26Z" fill="url(#front)" stroke="#5a8aab" stroke-linejoin="round" filter="url(#shadow)" />
+  <path d="M4 12.5h24" stroke="#fff" stroke-opacity=".9" />
+  </g>
+  <g transform="translate(15 13) scale(1.05)" filter="url(#shadow)">
+    <g fill="#0b3d73" stroke="#0b3d73" stroke-width="1.3" stroke-linejoin="round">
+      <path d="M5.6 4 14.5 1.4v8.8h-1.4V4.1L7 5.9v6.6H5.6Z" />
+      <ellipse cx="4.1" cy="12.6" rx="2.5" ry="1.8" transform="rotate(-22 4.1 12.6)" />
+      <ellipse cx="11.6" cy="10.4" rx="2.5" ry="1.8" transform="rotate(-22 11.6 10.4)" />
+    </g>
+  </g>
+  <g transform="translate(15 13) scale(1.05)">
+    <g fill="url(#blue)">
+      <path d="M5.6 4 14.5 1.4v8.8h-1.4V4.1L7 5.9v6.6H5.6Z" />
+      <ellipse cx="4.1" cy="12.6" rx="2.5" ry="1.8" transform="rotate(-22 4.1 12.6)" />
+      <ellipse cx="11.6" cy="10.4" rx="2.5" ry="1.8" transform="rotate(-22 11.6 10.4)" />
+    </g>
+    <g fill="#fff" opacity=".65">
+      <ellipse cx="3.6" cy="12" rx="1.1" ry=".5" transform="rotate(-22 3.6 12)" />
+      <ellipse cx="11.1" cy="9.8" rx="1.1" ry=".5" transform="rotate(-22 11.1 9.8)" />
+    </g>
+  </g>
+</svg>
